@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --background: 220 26% 6%;
+    --foreground: 210 40% 98%;
+    --surface: 220 24% 8%;
+    --surface-light: 220 22% 12%;
+    
+    /* Professional Brand Palette */
+    --primary: 230 65% 62%;
+    --primary-light: 230 65% 72%;
+    --primary-dark: 230 65% 52%;
+    --secondary: 280 40% 55%;
+    --accent: 45 95% 65%;
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --error: 0 84% 60%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(230, 65%, 62%) 0%, hsl(280, 40%, 55%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220, 26%, 6%) 0%, hsl(230, 65%, 12%) 50%, hsl(280, 40%, 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220, 24%, 8%) 0%, hsl(220, 22%, 12%) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(230, 65%, 62%) 0%, hsl(45, 95%, 65%) 100%);
+    
+    /* Shadows & Effects */
+    --shadow-sm: 0 2px 4px hsl(220, 26%, 4% / 0.1);
+    --shadow-md: 0 4px 12px hsl(220, 26%, 4% / 0.15);
+    --shadow-lg: 0 10px 25px hsl(220, 26%, 4% / 0.2);
+    --shadow-xl: 0 20px 40px hsl(220, 26%, 4% / 0.25);
+    --shadow-glow: 0 0 30px hsl(230, 65%, 62% / 0.3);
+    --shadow-glow-accent: 0 0 25px hsl(45, 95%, 65% / 0.4);
+    
+    /* Text Colors */
+    --text-primary: 210 40% 98%;
+    --text-secondary: 210 20% 75%;
+    --text-muted: 210 20% 60%;
+    --text-accent: 45 95% 65%;
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Shadcn Base Variables */
+    --card: var(--surface);
+    --card-foreground: var(--text-primary);
+    --popover: var(--surface-light);
+    --popover-foreground: var(--text-primary);
+    --border: 220 20% 20%;
+    --input: 220 20% 18%;
+    --ring: var(--primary);
+    --radius: 0.75rem;
+    --muted: var(--surface-light);
+    --muted-foreground: var(--text-muted);
+    --destructive: var(--error);
+    --destructive-foreground: var(--text-primary);
+  }
+}
+
+/* Custom Animations */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 50% { border-color: transparent; }
+  51%, 100% { border-color: hsl(var(--accent)); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes particles {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Custom Component Styles */
+@layer components {
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+  
+  .text-gradient {
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .text-accent-gradient {
+    background: var(--gradient-accent);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .typing-animation {
+    overflow: hidden;
+    border-right: 3px solid hsl(var(--accent));
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink 1s infinite;
+  }
+  
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .glow-effect {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .slide-in-up {
+    animation: slideInUp 0.8s ease-out forwards;
+  }
+  
+  .slide-in-left {
+    animation: slideInLeft 0.8s ease-out forwards;
+  }
+  
+  .slide-in-right {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+  
+  .scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+  
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+  
+  .btn-primary {
+    background: var(--gradient-primary);
+    color: hsl(var(--text-primary));
+    padding: 12px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    border: none;
+    cursor: pointer;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .btn-outline {
+    background: transparent;
+    color: hsl(var(--primary));
+    border: 2px solid hsl(var(--primary));
+    padding: 10px 30px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+  }
+  
+  .btn-outline:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--background));
+    transform: translateY(-2px);
+  }
+  
+  .skill-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: var(--transition-smooth);
+  }
+  
+  .skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+  
+  .project-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+  }
+  
+  .project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+  
+  .form-input {
+    background: hsl(var(--surface-light));
+    border: 2px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    color: hsl(var(--text-primary));
+    transition: var(--transition-smooth);
+  }
+  
+  .form-input:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .particles {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: hsl(var(--primary) / 0.6);
+    border-radius: 50%;
+    animation: particles 15s infinite linear;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--surface));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-light));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    overflow-x: hidden;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
